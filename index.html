@@ -7,7 +7,7 @@
 <title>Boda de Edith y Ángel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--crema:#F6EFE4;--beige:#EADDC8;--blanco:#FFFBF5;--cafe:#6B4A38;--cafe-osc:#3E2A20;--cafe-med:#8A6A55;--verde:#76805C;--oro:#B8955E;--oro-c:#E6D3AC;--texto:#3E2A20;
@@ -166,9 +166,30 @@ body.go .a{animation:aparece 1.6s cubic-bezier(.2,.7,.2,1) forwards;animation-de
 .caja{background:var(--blanco);border:1px solid var(--oro);border-radius:8px;padding:34px 24px;margin-top:30px;text-align:left;color:var(--texto);box-shadow:0 10px 24px rgba(40,24,14,.12)}
 .caja h3{text-align:center;font-family:var(--script);font-size:2.4rem;color:var(--cafe)}
 .nota{font-size:.98rem;font-style:italic;opacity:.85;margin-top:8px}
-.pase{text-align:center;padding-bottom:22px;margin-bottom:24px;border-bottom:1px dashed var(--oro)}
-.pase b{font-size:1.6rem;font-weight:500;color:var(--verde)}
-.pase #gNombre{display:block;line-height:1.2;margin:2px 0 10px}
+/* R.S.V.P. Y PASES NOMINALES */
+.rsvp{--dorado:#C2A05F;--negro:#1B1B1B;background:#fff;color:var(--negro);border-radius:6px;padding:44px 22px 34px;box-shadow:0 14px 34px rgba(40,24,14,.16);font-family:'Lora',var(--serif)}
+.rsvp h2{font-family:'Playfair Display',var(--serif);font-size:clamp(2.6rem,12vw,3.3rem);color:var(--negro);margin:0}
+.rsvp h2::after{display:none}
+.rsvp .sub,.rsvp .tipo{font-family:'Montserrat',var(--sans);font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dorado);line-height:1.8;padding-left:.26em}
+.rsvp .tipo{margin:34px 0 8px}
+#gNombre{font-family:'Playfair Display',var(--serif);font-weight:400;font-size:clamp(2rem,9.5vw,2.7rem);line-height:1.25;overflow-wrap:break-word;background:linear-gradient(105deg,#B8955E 0%,#5a4a2c 22%,var(--negro) 45%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.lugares{font-size:1.2rem;margin-top:10px}
+.lugares b{font-size:1.75rem;color:var(--dorado);font-weight:500;font-variant-numeric:lining-nums}
+.amor{font-style:italic;font-size:1rem;margin-top:18px;color:#333}
+.boletos{font-style:italic;font-size:.86rem;color:#777;margin-top:2px}
+.rsvp form{margin-top:28px;border-top:1px dashed #d9cfbb;padding-top:26px;text-align:left}
+.elige{font-family:'Montserrat',var(--sans);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.inv{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #e4e0d8;padding:8px 0;min-width:0}
+.inv span{flex:1;min-width:0;font-size:1.08rem;line-height:1.35}
+.inv .ops{display:flex;gap:14px;flex:none}
+.inv label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:1.05rem}
+.inv input{width:19px;height:19px;accent-color:var(--negro);cursor:pointer}
+.inv.falta span{color:#B3261E}
+#aviso{color:#B3261E;font-size:.95rem;text-align:center;margin-top:14px;min-height:1px}
+.rsvp .btn{width:100%;border-radius:4px;background:var(--negro);border-color:var(--negro);font-family:'Montserrat',var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.2em;line-height:1.7;padding:18px 20px;margin-top:22px}
+.rsvp .btn i{font-size:1.5rem}
+.rsvp .limite{font-family:'Montserrat',var(--sans);font-size:.74rem;color:#555;line-height:1.7}
+#sinPase{margin-top:30px;font-style:italic}
 .campo{margin-bottom:24px}
 .campo label{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
 .campo input,.campo select,.campo textarea{width:100%;padding:10px 0;border:0;border-bottom:1px solid #d8c8b4;background:transparent;font:inherit;font-size:16px;color:var(--texto);outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
@@ -375,23 +396,26 @@ section:has(>.f-ii),section:has(>.f-id){padding-bottom:calc(var(--f) + 8px)}
 <section id="rsvp" class="papel">
  <img class="flor f-si" src="assets/ramo.png" alt="" aria-hidden="true"><img class="flor f-sd" src="assets/ramo.png" alt="" aria-hidden="true">
  <div class="wrap">
-  <h2 class="rv">Confirma tu asistencia</h2>
-  <div class="arco rv"><img src="assets/14.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>
-  <div class="caja rv">
-   <div class="pase" id="pase" style="display:none">
-    <p class="etq" id="pTipo">Pase personal</p>
-    <b id="gNombre"></b>
-    <p><span id="pEtq">Lugar reservado</span>: <b id="gPases"></b></p>
-    <p class="nota" id="pNota">El boleto es único e intransferible. Gracias por tu comprensión.</p>
+  <div class="rsvp rv">
+   <h2>R.S.V.P.</h2>
+   <p class="sub">Confirmación de<br>asistencia</p>
+   <p id="sinPase">Para confirmar tu asistencia, abre la invitación desde el enlace personal que te enviamos.</p>
+   <div id="pase" hidden>
+    <p class="tipo">Pase personal</p>
+    <h3 id="gNombre"></h3>
+    <p class="lugares"><span id="pEtq">Lugares reservados</span>: <b id="gPases"></b></p>
+    <p class="amor">Queremos compartir este día tan especial con las personas que amamos. Por ello, los lugares han sido reservados especialmente para cada invitado.</p>
+    <p class="boletos" id="pNota">(Los boletos son únicos e intransferibles, agradecemos su comprensión, gracias)</p>
+    <form id="rsvpForm" onsubmit="return false">
+     <p class="elige">Selecciona quiénes asisten:</p>
+     <div id="lista"></div>
+     <p id="aviso" role="alert"></p>
+     <button type="button" class="btn" onclick="enviarRSVP()"><i class="fa-brands fa-whatsapp"></i> Confirmar vía WhatsApp</button>
+     <p class="limite">Confirmar antes del 15 de marzo<br>de 2027</p>
+    </form>
    </div>
-   <form id="rsvpForm" onsubmit="return false">
-    <div class="campo"><label for="rNombre" id="lNombre">Nombre completo</label><input type="text" id="rNombre" placeholder="Escribe tu nombre" autocomplete="name"></div>
-    <div class="campo"><label for="rResp">Respuesta</label>
-     <select id="rResp"><option value="">Selecciona una opción</option><option id="oSi" value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option><option id="oNo" value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option></select></div>
-    <button type="button" class="btn" onclick="enviarRSVP()"><i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp</button>
-    <p class="limite">Confirmar antes del 15 de marzo de 2027</p>
-   </form>
   </div>
+  <div class="arco rv"><img src="assets/14.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>
   <div class="caja rv">
    <h3>Buenos deseos</h3>
    <p style="text-align:center;margin:8px 0 22px;font-size:1.05rem">Déjanos unas palabras para recordar este día.</p>
@@ -412,9 +436,46 @@ const WHATSAPP = "524775657803";
 const FECHA = [2027, 4, 17];          // año, mes (1-12), día
 const BODA = new Date(FECHA[0], FECHA[1]-1, FECHA[2], 17, 0);
 
-/* ===== PASES NOMINALES: link = ?id=N · n = nombre · p = pases ===== */
+/* ===== PASES NOMINALES: link = ?id=N · n = familia · p = pases · inv = invitados ===== */
 const INVITADOS = {
-  /* 1:{n:"FAMILIA EJEMPLO",p:3}, */
+  1:{n:"Familia Díaz Machuca", p:5, inv:["Luis Manuel Díaz López", "Ma. Angelica Machuca Vázquez", "Luisa Fernanda Díaz Machuca", "Juan Antonio Falcón Padilla", "Carlos Antonio Díaz Machuca"]},
+  2:{n:"Familia Mata", p:6, inv:["Martha Alicia Mata Almaraz", "Juan Zúñiga López", "Viridiana Saavedra Mata", "Sofía Manrique Mata", "Xochitl Alejandra Mata Almaraz", "Dessire Mata Almaraz"]},
+  3:{n:"Familia Zúñiga", p:2, inv:["Juan Zúñiga", "Cinthia Rocha"]},
+  4:{n:"Familia Díaz López", p:5, inv:["Catalina López", "Ana María Díaz López", "Sergio Díaz López", "Juan Martín Basaldúa Díaz", "Ángel Fernando Basaldúa Díaz"]},
+  5:{n:"Familia Mata Muñoz", p:2, inv:["Julián Mata Almaras", "Patricia Muñoz Rodríguez"]},
+  6:{n:"Familia Mata Yuriar", p:4, inv:["Carlos Mata Muñoz", "Priscila Yuriar", "Matías Mata Yuriar", "Scarlett Mata Yuriar"]},
+  7:{n:"Familia Rodríguez Anguiano", p:2, inv:["Braulio Rodríguez", "Lupita Anguiano"]},
+  8:{n:"Familia Díaz Salazar", p:5, inv:["José de Jesús Díaz López", "Brenda Salazar", "Isaac Díaz Salazar", "Natalia Díaz Salazar", "Jesús Díaz Salazar"]},
+  9:{n:"Familia Mata Muñoz", p:2, inv:["Eduardo Mata Muñoz", "Renata Mata Camacho"]},
+  10:{n:"Familia Mata Ortega", p:2, inv:["Fernando Mata Muñoz", "Cefora Ortega Quintero"]},
+  11:{n:"Familia Díaz Alférez", p:5, inv:["Hugo Díaz López", "Mago Alférez", "Christián Díaz Alférez", "Tania Díaz Alférez", "Bruno Díaz Alférez"]},
+  12:{n:"Familia Álvarez Mata", p:5, inv:["Juana Mata Almaraz", "Juan Pablo Álvarez Mata", "Sandra Anaya", "Paulo Álvarez", "Elizabeth Álvarez Mata"]},
+  13:{n:"Familia Díaz Ponce", p:4, inv:["Miguel Díaz López", "Miguel Ángel Díaz Ponce", "Monserratt Díaz Ponce", "Karen Díaz Ponce"]},
+  14:{n:"Sofía Santiago y Toño Rodríguez", p:2, inv:["Sofía Santiago", "Toño Rodríguez"]},
+  15:{n:"Paola Muñoz y Aldo Hinojosa", p:2, inv:["Paola Muñoz", "Aldo Hinojosa"]},
+  16:{n:"Juan Pablo Palomares", p:1, inv:["Juan Pablo Palomares"]},
+  17:{n:"Familia Ezqueda", p:3, inv:["Antonia Ezqueda", "Jesús Ramírez", "María José Ramírez Ezqueda"]},
+  18:{n:"Familia Machuca Vázquez", p:2, inv:["María Guadalupe Vázquez Gaitán", "Noé de Jesús Machuca Vázquez"]},
+  19:{n:"Ramón Machuca Vázquez", p:1, inv:["Ramón Machuca Vázquez"]},
+  20:{n:"Familia Morales Ortíz", p:3, inv:["Luis Ernesto Morales Ortíz", "Martha Francisca Ortíz Rodríguez", "Luis Ernesto Morales Tamayo"]},
+  21:{n:"Familia Hernández Alamilla", p:2, inv:["Ángel Alan Hernández Alamilla", "Mayra Pérez Rocha"]},
+  22:{n:"Familia Cortes Machuca", p:4, inv:["Silvia Machuca Vázquez", "Luis Fernando Cortes Novelli", "Silvia Fernanda Cortes Machuca", "Isabella Cortes Machuca"]},
+  23:{n:"Familia Hernández García", p:2, inv:["Armando Alfredo Hernández Morelos", "Diana Sofía García"]},
+  24:{n:"Familia Serrano Machuca", p:4, inv:["Guadalupe Machuca Vázquez", "Juan Serrano", "Sebastián Serrano Machuca", "Patricio Serrano Machuca"]},
+  25:{n:"Jonathan Muñoz Infante", p:2, inv:["Jonathan Muñoz Infante", "Acompañante"]},
+  26:{n:"Familia Almaguer García", p:2, inv:["Fernando Isaac Almaguer Cortes", "Dulce Alejandra García Moreno"]},
+  27:{n:"Familia De Anda Machuca", p:4, inv:["Rosario Machuca Vázquez", "Enrrique De Anda", "Abraham De Anda Machuca", "Andrea De Anda Machuca"]},
+  28:{n:"Víctor Saavedra Álvarez", p:2, inv:["Víctor Saavedra Álvarez", "Acompañante"]},
+  29:{n:"Saraí Gómez Velázquez", p:1, inv:["Saraí Gómez Velázquez"]},
+  30:{n:"Moisés Ayala", p:1, inv:["Moisés Ayala"]},
+  31:{n:"Aricelia Toribio Juan", p:2, inv:["Aricelia Toribio Juan", "Acompañante"]},
+  32:{n:"Familia Rojas Machuca", p:5, inv:["Zenaida Machuca Vázquez", "Salvador Rojas", "Daniela Michelle Rojas Machuca", "Kathia Janeth Rojas Machuca", "Christian Axel Rojas Machuca"]},
+  33:{n:"Vanessa Camacho Loera", p:2, inv:["Vanessa Camacho Loera", "Acompañante"]},
+  34:{n:"Familia Gasca Machuca", p:5, inv:["María de los Angeles Machuca Vázquez", "Gonzalo Gasca", "Emiliano Gasca Machuca", "Jackie Gasca Machuca", "Gabriel Gasca Machuca"]},
+  35:{n:"Oliva Machuca Vázquez", p:1, inv:["Oliva Machuca Vázquez"]},
+  36:{n:"María del Carmen Hernández Valencia", p:2, inv:["María del Carmen Hernández Valencia", "Acompañante"]},
+  37:{n:"Manuel Luna Gutierrez", p:2, inv:["Manuel Luna Gutierrez", "Acompañante"]},
+  38:{n:"Fotógrafos", p:2, inv:["Fotógrafo 1", "Fotógrafo 2"]}
 };
 
 /* ===== Brillos dorados (canvas) ===== */
@@ -506,30 +567,44 @@ function contar(){
 const tm = setInterval(contar,1000); contar();
 
 /* ===== PASE NOMINAL (?id=N) ===== */
-const ID = parseInt(new URLSearchParams(location.search).get('id'), 10);
-const G = (Number.isInteger(ID) && Object.prototype.hasOwnProperty.call(INVITADOS, ID)) ? INVITADOS[ID] : null;
-const PLURAL = !!G && G.p > 1;
+const PARAM = new URLSearchParams(location.search).get('id') || '';
+const ID = /^\d+$/.test(PARAM) ? Number(PARAM) : null;
+const G = (ID !== null && Object.prototype.hasOwnProperty.call(INVITADOS, ID)) ? INVITADOS[ID] : null;
 (function(){
   if(!G) return;
   const $ = id => document.getElementById(id);
-  $('pase').style.display = 'block';
-  $('pTipo').textContent = PLURAL ? 'Pase nominal' : 'Pase personal';
+  $('sinPase').hidden = true;
+  $('pase').hidden = false;
   $('gNombre').textContent = G.n;
-  $('pEtq').textContent = PLURAL ? 'Lugares reservados' : 'Lugar reservado';
+  $('pEtq').textContent = G.p > 1 ? 'Lugares reservados' : 'Lugar reservado';
   $('gPases').textContent = G.p;
-  $('pNota').textContent = PLURAL ? 'Los boletos son únicos e intransferibles. Gracias por su comprensión.' : 'El boleto es único e intransferible. Gracias por tu comprensión.';
-  $('lNombre').textContent = PLURAL ? 'Invitados' : 'Invitado';
-  const inp = $('rNombre'); inp.value = G.n; inp.readOnly = true;
-  if(PLURAL){ $('oSi').value = $('oSi').textContent = '¡Sí, asistiremos con gusto!'; $('oNo').value = 'Lamentablemente no podremos asistir'; $('oNo').textContent = 'Lamentamos no poder acompañarlos'; }
+  if(G.p === 1) $('pNota').textContent = '(El boleto es único e intransferible, agradecemos tu comprensión, gracias)';
+  G.inv.forEach((nombre, i) => {
+    const fila = document.createElement('fieldset');
+    fila.className = 'inv';
+    fila.setAttribute('aria-label', nombre);
+    fila.innerHTML = `<span></span><div class="ops"><label><input type="radio" name="inv${i}" value="si"> Sí</label><label><input type="radio" name="inv${i}" value="no"> No</label></div>`;
+    fila.querySelector('span').textContent = nombre;
+    fila.addEventListener('change', () => { fila.classList.remove('falta'); $('aviso').textContent = ''; });
+    $('lista').appendChild(fila);
+  });
 })();
 
 /* WhatsApp */
 function enviarRSVP(){
-  const n = G ? G.n : document.getElementById('rNombre').value.trim(), r = document.getElementById('rResp').value;
-  if(!n || !r){alert(G ? 'Selecciona tu respuesta.' : 'Escribe tu nombre y selecciona tu respuesta.');return}
-  let msg = `Hola, ${PLURAL ? 'somos' : 'soy'} *${n}*.`;
-  if(G) msg += `\n(Invitación #${ID} · ${G.p} ${G.p>1 ? 'lugares' : 'lugar'})`;
-  msg += `\n\nQuiero${PLURAL ? 'mos' : ''} confirmar ${PLURAL ? 'nuestra' : 'mi'} respuesta a la boda de Edith y Ángel: *${r}*`;
+  if(!G) return;
+  const filas = [...document.querySelectorAll('#lista .inv')];
+  const resp = filas.map(f => f.querySelector('input:checked'));
+  filas.forEach((f, i) => f.classList.toggle('falta', !resp[i]));
+  if(resp.includes(null)){
+    document.getElementById('aviso').textContent = 'Por favor marca Sí o No para cada invitado.';
+    return;
+  }
+  const si = G.inv.filter((_, i) => resp[i].value === 'si');
+  const no = G.inv.filter((_, i) => resp[i].value === 'no');
+  let msg = `Hola, confirmamos asistencia a la boda de Edith y Ángel.\n\n*${G.n}*\n(Invitación #${ID} · ${G.p} ${G.p > 1 ? 'lugares' : 'lugar'})`;
+  if(si.length) msg += `\n\n*Sí asisten (${si.length}):*\n` + si.map(x => '• ' + x).join('\n');
+  if(no.length) msg += `\n\n*No asisten (${no.length}):*\n` + no.map(x => '• ' + x).join('\n');
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 function enviarDeseos(){
